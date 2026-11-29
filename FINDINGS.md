@@ -937,7 +937,7 @@ same year.
 > **Rescoped.** An earlier version of this section concluded that partial
 > delivery does not move with regional conditions, on the strength of a single
 > specification: footprint-by-year shocks explained
-> 6.0% of year-to-year variation against 5.6% under shuffled labels, p = 0.36,
+> 6.0% of year-to-year variation against 5.6% under shuffled labels, p = 0.37,
 > with a power check
 > showing a shock of SD 0.05 would have been detected. That test rested on two
 > choices made once, and when they were varied the conclusion did not hold.
@@ -951,7 +951,7 @@ second matters because footprints with few utilities add noise.
 
 Across the grid of three inclusion rules and three footprint thresholds, the
 regional common share exceeds its shuffled-label null in all nine
-specifications and is significant in 3 of 9, with p from 0.0055 to 0.36. With
+specifications and is significant in 3 of 9, with p from 0.0070 to 0.37. With
 every report included, as first published, nothing is detectable. Excluding
 utilities that ever report actual equal to potential, a modest regional
 component appears, about 11% of year-to-year variation against 6% expected.
@@ -1013,7 +1013,7 @@ counts each utility's interval meters. A reduction in one hour needs hourly data
 to measure. Copying is more common where there are almost none: **37% against
 25%** of positive reports from utilities with under a tenth and with nine tenths
 or more of their meters advanced, and 9 points within programs of the same size
-quarter (p = 0.008). So metering explains part of the convention. It does not
+quarter (p = 0.004). So metering explains part of the convention. It does not
 explain most of it: a quarter of fully metered utilities' reports copy too.
 
 ## 12. What does the delivered figure measure, and do the reports follow it?

@@ -110,8 +110,8 @@ on two choices made once: whether to include the reports where actual simply
 equals potential, and how many utilities a footprint needs before it counts.
 Across the nine combinations, the regional common share exceeds what shuffled
 labels produce in all nine and is significant in **3 of 9**, with p ranging
-from 0.0055 to 0.36. With every report included, as first published, nothing is
-detectable (**p = 0.36**); excluding the copied reports, a modest regional
+from 0.0070 to 0.37. With every report included, as first published, nothing is
+detectable (**p = 0.37**); excluding the copied reports, a modest regional
 component appears. Two sharper tests, possible once each utility's own peak was
 in hand, point the other way. Within a utility, utilization does not rise with
 the size of the year's peak: across the 99 utilities whose demand response is
@@ -417,7 +417,7 @@ METHOD.md        the rules, what they cost to learn, and what enforces them
 MODELED.md       simulated analyses, kept out of the citable findings by rule
 CLAIMS.md        every quoted figure with its provenance record, generated
 PRIOR_WORK.md    what was already published, and what is still unsearched
-tests/           244 tests
+tests/           245 tests
 ```
 
 ## Install and run
@@ -425,7 +425,7 @@ tests/           244 tests
 ```bash
 pip install -e ".[dev]"
 python run_all.py            # all tracks, tables, figures
-pytest -q                    # 244 tests
+pytest -q                    # 245 tests
 python tools/check_claims.py # 215 claims recomputed against the docs
 python tools/check_source.py # diff the vendored panel against live EIA (skips offline)
 ```

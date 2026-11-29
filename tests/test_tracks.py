@@ -1678,3 +1678,31 @@ def test_benchmark_flags_a_potential_above_the_load_in_the_peak_hour():
     ok = benchmark(120, 45, None, 2400)
     assert ok["potential_exceeds_load_at_peak"] is False
     assert ok["your_status"] == "within the usual range"
+
+
+def test_utility_panel_order_does_not_depend_on_the_cpu(monkeypatch):
+    """numpy's default quicksort runs AVX-512 code on some CPUs and AVX2 code
+    on others, and the two order tied values differently. The panel used to be
+    built with that sort, so CI computed p = 0.38 where the author's machine
+    computed 0.36 from the same commit. Ties must keep file order."""
+    import pandas as pd
+
+    n = 300
+    raw = pd.DataFrame(
+        {
+            "year": 2017,
+            "utility_number": [str(1000 + i) for i in range(n)],
+            "state": "PA",
+            "utility": [f"u{i}" for i in range(n)],
+            "ba_code": "PJM",
+            "potential_peak_mw": 10.0,  # every row tied on the sort key
+            **{c: 1.0 for c in t1.NUMERIC if c != "potential_peak_mw"},
+        }
+    )
+    monkeypatch.setattr(t1, "utility_panel_raw", lambda: raw.copy())
+    t1._utility_panel_cached.cache_clear()
+    try:
+        keys = t1.utility_panel().key.tolist()
+    finally:
+        t1._utility_panel_cached.cache_clear()
+    assert keys == [f"{1000 + i}_PA" for i in range(n)]

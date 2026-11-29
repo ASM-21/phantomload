@@ -177,7 +177,7 @@ until conditions demanded it, utilization would rise and fall together across
 utilities in the same footprint in the same year.
 
 **First result, now rescoped.** In the specification first run, common shocks
-explained no more year-to-year variation than shuffled labels, p = 0.36, and a
+explained no more year-to-year variation than shuffled labels, p = 0.37, and a
 power check showed a regional shock of SD 0.05 would have been caught. That was
 reported as evidence that partial delivery is a fixed property of each program.
 
@@ -187,7 +187,7 @@ year, because their actual figure is their potential. Observations fixed by
 convention add no variance and pull every regional average toward zero, so they
 bias the test toward a null. The other was the minimum number of utilities a
 footprint needs. Across the nine combinations the regional share beats chance
-every time and is significant in three, p from 0.0055 to 0.36.
+every time and is significant in three, p from 0.0070 to 0.37.
 
 **Result: SPECIFICATION-DEPENDENT, AND NOW MIXED.** Neither "partial delivery
 follows system conditions" nor "it does not" survives. The regional lean, once

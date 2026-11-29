@@ -705,7 +705,11 @@ def _utility_panel_cached() -> pd.DataFrame:
     raw = utility_panel_raw()
     raw["key"] = raw.utility_number + "_" + raw.state
     dominant = (
-        raw.sort_values("potential_peak_mw", ascending=False)
+        # kind="stable": numpy's default quicksort dispatches to AVX-512 or
+        # AVX2 code at runtime and orders tied values differently on each, so
+        # without it the panel's row order, and every permutation p-value read
+        # from it, depended on which CPU ran the code
+        raw.sort_values("potential_peak_mw", ascending=False, kind="stable")
         .drop_duplicates(["year", "key"])
         .set_index(["year", "key"])[["utility", "utility_number", "state", "ba_code"]]
     )

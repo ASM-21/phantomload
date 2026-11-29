@@ -10,8 +10,8 @@
     "max_utilization": 0.4541184971098266,
     "max_year": 2022,
     "shortfall_share_mean": 0.6084563641753151,
-    "trend_per_decade": -0.011038190497660458,
-    "trend_r2": 0.011710842540776256,
+    "trend_per_decade": -0.011038190497660527,
+    "trend_r2": 0.011710842540771371,
     "mean_shortfall_mw": 18886.25,
     "composition": {
       "start_year": 2013,
@@ -325,8 +325,8 @@
     "overhead_per_kw_delivered_spread": 8.935198771375761,
     "overhead_per_customer_spread": 29.039437453838897,
     "compounding_supported": false,
-    "pooled_r": 0.09945009844401508,
-    "sector_mean_r": -0.36127826205544006
+    "pooled_r": 0.09945009844401506,
+    "sector_mean_r": -0.36127826205544
   },
   "t3_behavioral": {
     "observed_kw_per_customer_latest": 0.4489573914571618,
@@ -398,7 +398,7 @@
     "mix_kw_little_dlc": 0.39930446816828147,
     "mix_utilities_in_rank_test": 92,
     "mix_rho_dlc_share_vs_kw": 0.2510219482773973,
-    "mix_p_dlc_share_vs_kw": 0.015796743592879976
+    "mix_p_dlc_share_vs_kw": 0.01579674359287998
   },
   "t4_curtailment": {
     "regions": [
@@ -906,13 +906,13 @@
     "cs_utilities": 242,
     "cs_footprints": 13,
     "cs_years": 3,
-    "cs_share_explained_by_common_shocks": 0.06007223812500029,
-    "cs_permutation_null_mean": 0.05617523688622282,
-    "cs_permutation_null_p95": 0.08623711759038748,
-    "cs_p_value": 0.3635,
-    "cs_within_utility_sd": 0.07592689595086961,
+    "cs_share_explained_by_common_shocks": 0.06007223812500018,
+    "cs_permutation_null_mean": 0.056517427508975884,
+    "cs_permutation_null_p95": 0.08660914888664603,
+    "cs_p_value": 0.3675,
+    "cs_within_utility_sd": 0.0759268959508696,
     "cs_common_shocks_detected": false,
-    "cs_power_at_largest_shock": 0.92,
+    "cs_power_at_largest_shock": 0.91,
     "cs_smallest_reliably_detected_sd": 0.05,
     "cs_test_is_vacuous": false,
     "cs_verdict": "specification-dependent. In the published specification no common shock is detectable, but the result depends on two choices made once: whether to include reports where actual simply equals potential, and how many utilities a footprint needs. Across the grid of both, the common share exceeds its null every time and is significant in some specifications and not others",
@@ -922,7 +922,7 @@
     "zero_share_of_gap_max": 0.26477645398314587,
     "size_utilities": 415,
     "size_spearman_size_vs_utilization": -0.3043922193554933,
-    "size_spearman_p": 2.4022055493162987e-10,
+    "size_spearman_p": 2.4022055493163214e-10,
     "size_smallest_quarter_median": 0.9553571428571428,
     "size_largest_quarter_median": 0.4848053896434409,
     "size_largest_quarter_share_of_capacity": 0.8746418703661852,
@@ -940,15 +940,15 @@
     "sizem_median_utility_measured": 0.49943820224719104,
     "sizem_median_utility_raw": 0.6666666666666666,
     "sizem_rho": -0.1288145594670925,
-    "sizem_p": 0.030277668274828466,
+    "sizem_p": 0.030277668274828428,
     "sizem_smallest_quarter_median": 0.6,
     "sizem_largest_quarter_median": 0.4704406319467008,
     "spec_specifications": 9,
     "spec_significant": 3,
-    "spec_p_min": 0.0055,
-    "spec_p_max": 0.3635,
+    "spec_p_min": 0.007,
+    "spec_p_max": 0.3675,
     "spec_share_above_null_everywhere": true,
-    "spec_published_spec_p": 0.3635,
+    "spec_published_spec_p": 0.3675,
     "spec_verdict": "specification-dependent",
     "cls_classes": 3,
     "cls_raw_significant_in_every_class": true,
@@ -1069,7 +1069,7 @@
     "cp_copy_rate_ami_90% or more": 0.24678111587982832,
     "cp_reports_ami_90% or more": 466,
     "cp_no_ami_minus_full_ami_within_size": 0.08738194812139675,
-    "cp_p_value": 0.008
+    "cp_p_value": 0.004
   },
   "synthesis": {
     "cells": 8,
