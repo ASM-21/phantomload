@@ -245,8 +245,8 @@ def test_citation_and_package_versions_agree():
     v_pkg = re.search(r'^version = "([\d.]+)"$', toml, flags=re.M).group(1)
     assert v_cff == v_pkg
     # a citation pointing at a URL that does not resolve is worse than none;
-    # repository-code is added after the remote exists (ROADMAP, before pushing)
-    assert "repository-code" not in cff
+    # the remote now exists, so the citation must point at it and nowhere else
+    assert 'repository-code: "https://github.com/ASM-21/phantomload"' in cff
 
 
 def test_no_placeholder_text_left_in_docs():

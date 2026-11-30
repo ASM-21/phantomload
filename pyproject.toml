@@ -25,6 +25,9 @@ dependencies = [
   "tzdata>=2023.3",
 ]
 
+[project.urls]
+Repository = "https://github.com/ASM-21/phantomload"
+
 [project.optional-dependencies]
 dev = ["pytest>=7.4"]
 
