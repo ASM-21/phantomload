@@ -1,0 +1,12 @@
+{
+  "source": "EIA-861 Reliability_States, read with blinkrate.shared.ingest.load_panel",
+  "blinkrate_repository": "https://github.com/ASM-21/blinkrate",
+  "blinkrate_commit": "5e80ecd838357b0a85f42f8944652b7202ffa636",
+  "source_sha256": {
+    "Reliability_2016.xlsx": "71d58a0897b3fad9cda5aa6b146c2e84c835e00dcae5df4fa930cd9522a14c27",
+    "Reliability_2017.xlsx": "36fdb274f393129f19444509d1382d15ff6c5b9057c5df2f9c872dead4489334",
+    "Reliability_2018.xlsx": "243805355339897f4fb14a46e751e592e248f285d7b2207ca2404362a6228cc6"
+  },
+  "rows": 3214,
+  "output_sha256": "98cf168679d224ad6eb0a8241ecf5b62fbecf27deb4caab0fc8dc2094036ca6e"
+}
