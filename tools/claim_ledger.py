@@ -23,6 +23,9 @@ from phantomload.shared import provenance  # noqa: E402
 
 # Ordered: first matching prefix wins, so specific prefixes come before general.
 SLICE_MAP: list[tuple[str, list[str], str]] = [
+    # "t11" before every "t1" prefix, which it would otherwise match
+    ("t11", ["eia_utility_2016_2018_positive", "eia861_reliability_2016_2018",
+             "eia861_meters_2016_2018"], "t11_cross_schedule.summary"),
     ("checklist basis", ["eia_cost_years"], "t2_cost.summary"),
     ("checklist", ["eia_national_total"], "t1_utilization.national_summary"),
     ("t1 utility", ["aceee_2015_28_utilities"], "t1_utilization.utility_dispersion"),

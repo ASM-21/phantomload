@@ -1071,6 +1071,85 @@
     "cp_no_ami_minus_full_ami_within_size": 0.08738194812139675,
     "cp_p_value": 0.004
   },
+  "t11_cross_schedule": {
+    "coverage": {
+      "dr_utility_state_years": 1216,
+      "with_reliability_filing": 914,
+      "share_with_reliability_filing": 0.7516447368421053,
+      "potential_mw_share_with_reliability_filing": 0.8457487597455828,
+      "in_sample": 913
+    },
+    "h1_copy_vs_identical_pair": {
+      "n": 913,
+      "utilities": 310,
+      "x_rate": 0.22343921139101863,
+      "y_rate": 0.1851040525739321,
+      "y_rate_given_x": 0.19117647058823528,
+      "y_rate_given_not_x": 0.18335684062059238,
+      "mh_odds_ratio": 1.0299391403902791,
+      "ci95_cluster_bootstrap": [
+        0.5731805413352631,
+        1.7398568767418274
+      ],
+      "p_stratified_permutation": 0.903
+    },
+    "h2_any_vs_any": {
+      "n": 913,
+      "utilities": 310,
+      "x_rate": 0.34611171960569553,
+      "y_rate": 0.3910186199342826,
+      "y_rate_given_x": 0.3227848101265823,
+      "y_rate_given_not_x": 0.4271356783919598,
+      "mh_odds_ratio": 0.6102344009868694,
+      "ci95_cluster_bootstrap": [
+        0.3921495402883983,
+        0.9140489359078839
+      ],
+      "p_stratified_permutation": 0.0025
+    },
+    "robustness": {
+      "by_year": {
+        "2016": {
+          "n": 301,
+          "mh_odds_ratio": 0.9189844941044681
+        },
+        "2017": {
+          "n": 299,
+          "mh_odds_ratio": 1.5223775151999865
+        },
+        "2018": {
+          "n": 313,
+          "mh_odds_ratio": 0.7351235751468359
+        }
+      },
+      "by_ami_band": {
+        "under 10%": {
+          "n": 393,
+          "mh_odds_ratio": 0.9839905965301232
+        },
+        "10% to 90%": {
+          "n": 91,
+          "mh_odds_ratio": 2.453333333333333
+        },
+        "90% or more": {
+          "n": 429,
+          "mh_odds_ratio": 0.7588368870251903
+        }
+      },
+      "components": {
+        "dr_copy__rel_identical": 1.0299391403902791,
+        "dr_copy__rel_other_standard": 0.5160501151137943,
+        "dr_blank__rel_identical": 1.1236057270211492,
+        "dr_blank__rel_other_standard": 0.5502408904037909
+      }
+    },
+    "verdict": {
+      "criterion": "falsified (schedule-specific) if the 95% interval for the H1 odds ratio includes 1",
+      "respondent_trait_supported": false,
+      "falsified": true
+    },
+    "provenance": "measured"
+  },
   "synthesis": {
     "cells": 8,
     "dr_wins_cells": 6,

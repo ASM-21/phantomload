@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import pathlib
 
 import numpy as np
 
@@ -1706,3 +1707,60 @@ def test_utility_panel_order_does_not_depend_on_the_cpu(monkeypatch):
     finally:
         t1._utility_panel_cached.cache_clear()
     assert keys == [f"{1000 + i}_PA" for i in range(n)]
+
+
+# --- track 11: the same respondents on the reliability schedule -------------------
+from phantomload.tracks import t11_cross_schedule as t11  # noqa: E402
+
+
+def test_t11_mantel_haenszel_on_constructed_strata():
+    # two strata, each with odds ratio 4: the pooled estimate must be 4
+    x = np.array([1, 1, 1, 1, 0, 0, 0, 0] * 2, bool)
+    y = np.array([1, 1, 0, 0, 1, 0, 0, 0] * 2, bool)
+    # stratum odds ratio: (2*3)/(2*1) = 3; build a second stratum identical
+    s = np.array(["a"] * 8 + ["b"] * 8)
+    assert t11.mantel_haenszel(x, y, s) == pytest.approx(3.0)
+    # a stratum where x never varies contributes nothing
+    s2 = np.concatenate([s, ["c"] * 4])
+    x2 = np.concatenate([x, np.ones(4, bool)])
+    y2 = np.concatenate([y, np.array([1, 0, 1, 0], bool)])
+    assert t11.mantel_haenszel(x2, y2, s2) == pytest.approx(3.0)
+
+
+def test_t11_mantel_haenszel_independence_is_one():
+    rng = np.random.default_rng(0)
+    x = rng.random(20000) < 0.3
+    y = rng.random(20000) < 0.2
+    s = rng.integers(0, 5, 20000).astype(str)
+    assert t11.mantel_haenszel(x, y, s) == pytest.approx(1.0, abs=0.08)
+
+
+def test_t11_vendored_reliability_file_matches_its_record():
+    import hashlib
+    import json
+
+    root = pathlib.Path(t11.eia861.DATA)
+    meta = json.loads((root / "eia861_reliability_2016_2018.json").read_text())
+    body = (root / t11.RELIABILITY_FILE).read_bytes()
+    assert hashlib.sha256(body).hexdigest() == meta["output_sha256"]
+    assert meta["rows"] == body.count(b"\n") - 1
+
+
+def test_t11_flags_are_the_defined_quantities():
+    df = t11.joined()
+    copy = df[df.dr_copy]
+    assert (copy.actual_peak_mw > 0).all()
+    assert np.allclose(copy.actual_peak_mw, copy.potential_peak_mw)
+    assert df.loc[df.dr_blank, "actual_peak_mw"].isna().all()
+    ident = df[df.rel_identical]
+    assert np.allclose(ident.saidi_with, ident.saidi_without)
+    # every demand response row is kept, filed reliability or not
+    assert len(df) == len(t1.utility_panel().query("potential_peak_mw > 0"))
+
+
+def test_t11_preregistered_verdict_follows_the_interval():
+    s = t11.summary()
+    lo, hi = s["h1_copy_vs_identical_pair"]["ci95_cluster_bootstrap"]
+    assert lo < hi
+    assert s["verdict"]["falsified"] == (lo <= 1.0 <= hi)
+    assert s["verdict"]["respondent_trait_supported"] == (lo > 1.0)
