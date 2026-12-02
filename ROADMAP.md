@@ -227,8 +227,8 @@ there are no git credentials here. The repo is committed and tagged locally.
       capacity was available, which v0.4.3 no longer supports. `dr-realization`,
       recommended earlier, would have named the wrong quantity and is
       withdrawn. Renaming after publication costs far more than renaming now.
-- [ ] Create the remote and push, including the version tags.
-- [ ] Add `[project.urls]` to `pyproject.toml` and `repository-code` to
+- [x] Create the remote and push. Version tags are still unpushed.
+- [x] Add `[project.urls]` to `pyproject.toml` and `repository-code` to
       `CITATION.cff` once the remote exists. Both were left out rather than
       shipped with a URL that does not resolve.
 - [ ] Set repo topics: `demand-response`, `grid-reliability`,
