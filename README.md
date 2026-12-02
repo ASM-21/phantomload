@@ -1,5 +1,7 @@
 # PhantomLoad: the 61% of US demand response capacity that goes unrealised is not evidence of waste
 
+**Rule tested:** Demand response capacity that is enrolled but never delivered is wasted money. **Verdict: Fails.**
+
 Does the demand response capacity utilities enrol but never deliver represent
 wasted money?
 
