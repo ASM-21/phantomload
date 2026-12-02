@@ -347,7 +347,7 @@ What that does to the verdict:
 - It needs 73.7% to clear net CONE. It clears in 0 of 15 PJM zones. In two of
   them, BGE and DOM, net CONE is below demand response's enrolled-basis cost
   outright, so no utilization would be enough.
-- PPL's own PL zone sits between: net CONE $88.89 per kW-year, the only modelled
+- The PL zone sits between: net CONE $88.89 per kW-year, the only modelled
   zone where net CONE fell rather than rose between the two auctions.
 
 ### The netting asymmetry cannot rescue demand response

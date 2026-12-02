@@ -378,7 +378,7 @@ There is no track here whose headline depends on a number this repo invented.
 | Track | Question | Result |
 | --- | --- | --- |
 | 1 utilization | What share of enrolled capacity shows up? | 39.2% mean, stable for 12 years. More usefully: a 12-year panel can only rule out reserve resources designed for events more frequent than **4.5 years**. Ruling out a 1-in-10-year reserve at 95% needs **29 years of quiet**, and that closed form assumes independent years: model extreme conditions as persistent and it takes **65 years at persistence 0.6**, **2.2x longer**. Phantom and reserve are not separable here. A shift-share split of the **-4.7 points** since 2013 puts **118% of it** inside sectors rather than in the mix, driven by **commercial, which fell from 2013's 49.7% to 33.4%**. Regionally, class mix alone implies utilization ranging **30.4% in the East South Central to 37.9% in New England**, and three census divisions hold **59.3% of enrolled capacity**. |
-| 2 cost | Still cheap per kW delivered? | $50.39 enrolled, $128.78 delivered, against PJM's published $149.31 gross and $68.35 net CONE. Demand response needs **33.7% to clear gross CONE** and **73.7% to clear net CONE**; measured utilization is 39.2%, so it clears one and misses the other by half. In PPL's own PL zone net CONE is **$88.89**, the only zone where net CONE fell year over year. Energy revenue is **54.2%** of the RTO peaker's gross cost, which is the size of the netting asymmetry, but correcting it cannot rescue demand response: the gap to net CONE is **$60.43 per kW-year** and closing it would need avoided energy worth **$0.65 per kWh** across every event hour, which is **12.7x the annual load-weighted average** PJM LMP, so **0% of that grid** of plausible hours and prices clears. Priced at the annual average itself the correction covers **7.9% of the gap**. The cheapest sector also flips: **industrial on the enrolled basis and residential on the delivered basis**, and **commercial demand response costs more per delivered kW than building the peaker** on either basis. |
+| 2 cost | Still cheap per kW delivered? | $50.39 enrolled, $128.78 delivered, against PJM's published $149.31 gross and $68.35 net CONE. Demand response needs **33.7% to clear gross CONE** and **73.7% to clear net CONE**; measured utilization is 39.2%, so it clears one and misses the other by half. In the PL zone net CONE is **$88.89**, the only zone where net CONE fell year over year. Energy revenue is **54.2%** of the RTO peaker's gross cost, which is the size of the netting asymmetry, but correcting it cannot rescue demand response: the gap to net CONE is **$60.43 per kW-year** and closing it would need avoided energy worth **$0.65 per kWh** across every event hour, which is **12.7x the annual load-weighted average** PJM LMP, so **0% of that grid** of plausible hours and prices clears. Priced at the annual average itself the correction covers **7.9% of the gap**. The cheapest sector also flips: **industrial on the enrolled basis and residential on the delivered basis**, and **commercial demand response costs more per delivered kW than building the peaker** on either basis. |
 | 3 price vs DLC | Is residential DR mostly price-based? | No. Measured delivery of **0.45 kW** per enrolled customer is **1.8x to 9.0x** what any purely price-based fleet produces, against evaluation values reported on the same per-customer basis. The form's own count of direct load control customers brackets the mix: at least **45% to 50%** of residential enrolment is direct load control and at most **78% to 83%**, depending on whether the many blank lines count as none or all, and utilities whose enrolment is mostly direct load control deliver **0.94 kW** per enrolled customer against 0.40 kW where it is under a tenth. The modeling that tried to infer the mix from the national ratio alone, and the units contradiction it surfaced and resolved, is in [MODELED.md](MODELED.md). |
 | 4 curtailment | Can DR absorb curtailed renewables? | Not as currently scheduled. Lift of curtailment-risk hours inside a summer-evening call window is **CISO 0.16, PJM 0.07, ERCO 0.00**, all far below 1. CISO oversupply peaks at local **hour 12** in May, not at the evening peak. Move the window to all-year midday and the lift becomes **2.46x**, but that is a different product: absorbing surplus needs load increase, not load shed. Robust across **24 combinations** of threshold and proxy definition, **max lift 0.45**. The mirror image holds too: the same window captures the scarcity tail with lift **11x to 15x**, containing **59% to 76%** of the top 94 net-load hours, a **68-fold** targeting asymmetry. It was built for the second job. Its blind spot is seasonal, not hourly: **6 of ERCOT's top 200** net-load hours are February 2021, unreachable by a summer-only window, and that count is a floor because generation data cannot see shed load. The gap is structural rather than storm-specific: winter net load reaches **91% of its annual maximum in ERCO**, 85% in PJM. Scoped, though: PJM's wholesale market retired **3 summer-only products** and has required year-round availability **since the 2020/2021 delivery year**, so this applies to the retail population EIA measures, which publishes no seasonal availability at all. |
 | 5 double counting | How many customers are exposed to tariff and program double counting? | **18,240,088** customers were on a time-varying rate in 2023 against 10.6 million in DR programs, so from national totals the overlap is between **10.9% and 100%** of DR enrollees, led by **Pacific at 5.76** dynamic-pricing customers per DR customer. The upper end is an artefact of adding up first: computed utility by utility for 2018, the latest year with utility files reachable, **13% to 33%** of residential enrollees could also have been on a time-varying rate, and at most **45% allowing overlap across utilities** within a state, where that year's national totals allowed **83%**. The floor is mostly four Maryland and Delaware utilities whose peak-time rebates reach nearly every residential customer. How much of the claimed reduction the overlap inflates depends on an attribution model, which is in [MODELED.md](MODELED.md). |
@@ -417,7 +417,7 @@ METHOD.md        the rules, what they cost to learn, and what enforces them
 MODELED.md       simulated analyses, kept out of the citable findings by rule
 CLAIMS.md        every quoted figure with its provenance record, generated
 PRIOR_WORK.md    what was already published, and what is still unsearched
-tests/           250 tests
+tests/           251 tests
 ```
 
 ## Install and run
@@ -425,7 +425,7 @@ tests/           250 tests
 ```bash
 pip install -e ".[dev]"
 python run_all.py            # all tracks, tables, figures
-pytest -q                    # 250 tests
+pytest -q                    # 251 tests
 python tools/check_claims.py # 215 claims recomputed against the docs
 python tools/check_source.py # diff the vendored panel against live EIA (skips offline)
 ```
@@ -476,11 +476,10 @@ and bore on a question is used.
 ## Independence
 
 This is independent personal research by Andrew Morrissey
-([ORCID 0009-0004-8758-2687](https://orcid.org/0009-0004-8758-2687)). The author works for PPL Electric Utilities. This repository is not
-affiliated with, funded by, reviewed by or endorsed by any employer, it was not
-produced on behalf of one, and it does not represent any employer's position.
-Results concerning the PL zone, which is PPL's, come from PJM's published
-planning parameters like every other zone in the table. Every input is a public source, listed
+([ORCID 0009-0004-8758-2687](https://orcid.org/0009-0004-8758-2687)). This is
+independent personal work, done on my own time. It is not connected to my
+employer and uses no employer data, information or resources. Results for every
+zone, the PL zone included, come from PJM's published planning parameters. Every input is a public source, listed
 with its retrieval date in [DATA.md](DATA.md): EIA-861 aggregates published in
 the Electric Power Annual, FERC's annual demand response assessment, PJM's
 published RPM planning parameters and market monitor reports, an ACEEE research
