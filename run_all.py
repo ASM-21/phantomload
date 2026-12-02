@@ -24,6 +24,7 @@ from phantomload.tracks import (
     t8_falsification,
     t9_mechanisms,
     t10_reporting,
+    t11_cross_schedule,
 )
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -40,6 +41,7 @@ TRACKS = {
     "t8_falsification": t8_falsification,
     "t9_mechanisms": t9_mechanisms,
     "t10_reporting": t10_reporting,
+    "t11_cross_schedule": t11_cross_schedule,
     "synthesis": synthesis,
 }
 
@@ -58,6 +60,7 @@ ORDER = [
     "t8_falsification",
     "t9_mechanisms",
     "t10_reporting",
+    "t11_cross_schedule",
     "synthesis",
 ]
 

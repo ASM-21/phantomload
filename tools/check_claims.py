@@ -68,6 +68,7 @@ def _load_summaries() -> dict:
         t8_falsification,
         t9_mechanisms,
         t10_reporting,
+        t11_cross_schedule,
     )
 
     return {
@@ -98,6 +99,7 @@ def _load_summaries() -> dict:
         "s8d": t8_falsification.attack_d(),
         "s9": t9_mechanisms.summary(),
         "s10": t10_reporting.summary(),
+        "s11": t11_cross_schedule.summary(),
         "sy": synthesis.summary(),
         "sp": t1_utilization.persistence_summary(),
         "s4r": t4_curtailment.robustness_summary(),
@@ -130,6 +132,9 @@ def build_claims(m: dict) -> list[tuple[str, str]]:
     s8a, s8b, s8c, s8d = m["s8a"], m["s8b"], m["s8c"], m["s8d"]
     s9 = m["s9"]
     s10 = m["s10"]
+    s11 = m["s11"]
+    c11, h11, g11 = s11["coverage"], s11["h1_copy_vs_identical_pair"], s11["h2_any_vs_any"]
+    r11 = s11["robustness"]
     sr2 = m["srot"]
     t1 = m["t1"]
     return [
@@ -472,6 +477,23 @@ def build_claims(m: dict) -> list[tuple[str, str]]:
         ("synthesis winter superseded",
          f"by {sy['elcc_worst_margin']:.1%} instead of "
          f"{sy['elcc_worst_margin_at_superseded_value']:.0%}"),
+        # --- track 11: the same respondents on the reliability schedule
+        ("t11 coverage",
+         f"Of {c11['dr_utility_state_years']} utility-state-years with positive potential, "
+         f"{c11['with_reliability_filing']} also filed a\nreliability report, holding "
+         f"{c11['potential_mw_share_with_reliability_filing']:.1%} of enrolled potential"),
+        ("t11 sample",
+         f"In the {c11['in_sample']} usable rows\nfrom {h11['utilities']} utilities"),
+        ("t11 rates",
+         f"an identical pair appears in {h11['y_rate_given_x']:.1%} of copied reports and\n"
+         f"{h11['y_rate_given_not_x']:.1%} of the rest"),
+        ("t11 h1 odds ratio", f"is **{h11['mh_odds_ratio']:.2f}**, with a 95% interval of "
+         f"{h11['ci95_cluster_bootstrap'][0]:.2f} to {h11['ci95_cluster_bootstrap'][1]:.2f}"),
+        ("t11 by year",
+         "(" + ", ".join(f"{r11['by_year'][y]['mh_odds_ratio']:.2f}" for y in ("2016", "2017"))
+         + f" and {r11['by_year']['2018']['mh_odds_ratio']:.2f})"),
+        ("t11 h2", f"odds\nratio {g11['mh_odds_ratio']:.2f}, interval "
+         f"{g11['ci95_cluster_bootstrap'][0]:.2f} to {g11['ci95_cluster_bootstrap'][1]:.2f}"),
         # --- v0.5.0: what the delivered figure measures, and the rest of the form
         ("t10 definition",
          s10["def_actual"].split(" and is ")[1].rstrip(".")),

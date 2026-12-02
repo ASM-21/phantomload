@@ -392,7 +392,7 @@ Full write-ups in [FINDINGS.md](FINDINGS.md) and [FALSIFICATION.md](FALSIFICATIO
 
 ## Why you can trust the numbers
 
-- Every quoted figure in these docs is recomputed by `tools/check_claims.py`, which fails the build on drift in either direction: change the analysis without the text, or the text without the analysis, and CI goes red. 215 claims are pinned, and the same script rejects dead links to files that no longer exist.
+- Every quoted figure in these docs is recomputed by `tools/check_claims.py`, which fails the build on drift in either direction: change the analysis without the text, or the text without the analysis, and CI goes red. 221 claims are pinned, and the same script rejects dead links to files that no longer exist.
 - Results that carry the argument are varied before they are trusted, and then read case by case. The rotation statistic runs under 288 specifications, the footprint comparison under 96 with every state dropped in turn, the common-shock test under 9 and the cost headline under 300. The v0.4.3 grids withdrew two readings that had stood in this README since v0.3.0 and v0.4.0, one because the statistic did not measure what the prose said and one because a single state carried it.
 - Reports are checked against what the same utilities reported on other pages of the same form in the same year: potential against their own peak load, the unreported group against the list of short-form filers, the direct load control count against enrolment. That cross-check, not a new statistic, is what found utility-years reporting a potential the form's own definition rules out.
 - The same script enforces caveat retention. Delete the sentence saying the comparator is unverified, or the one saying phantom and reserve are not separable, and the build fails. It also rejects overclaiming language outside retraction blockquotes.
@@ -407,17 +407,17 @@ Full write-ups in [FINDINGS.md](FINDINGS.md) and [FALSIFICATION.md](FALSIFICATIO
 ```
 phantomload/
   shared/        dr_program.py registry, eia861.py loaders, calibration.py parameters, plotting.py
-  tracks/        t1..t10, one module per track, each with run()
+  tracks/        t1..t11, one module per track, each with run()
   synthesis.py   the capstone: every pairing of accounting bases, in one table
 data/            EIA-861 national panel and 2016 to 2018 utility files, PJM CONE and LMP, FERC regional and RTO tables, CarbonCast hourly generation
-tools/           seven data builders, check_claims.py, check_source.py, claim_ledger.py, rename.sh
+tools/           eight data builders, check_claims.py, check_source.py, claim_ledger.py, rename.sh
 results/         every table each track produces, plus findings.json
 figures/         14 figures, all drawn from track outputs
 METHOD.md        the rules, what they cost to learn, and what enforces them
 MODELED.md       simulated analyses, kept out of the citable findings by rule
 CLAIMS.md        every quoted figure with its provenance record, generated
 PRIOR_WORK.md    what was already published, and what is still unsearched
-tests/           245 tests
+tests/           250 tests
 ```
 
 ## Install and run
@@ -425,7 +425,7 @@ tests/           245 tests
 ```bash
 pip install -e ".[dev]"
 python run_all.py            # all tracks, tables, figures
-pytest -q                    # 245 tests
+pytest -q                    # 250 tests
 python tools/check_claims.py # 215 claims recomputed against the docs
 python tools/check_source.py # diff the vendored panel against live EIA (skips offline)
 ```

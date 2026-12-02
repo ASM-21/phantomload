@@ -842,7 +842,9 @@ interpretation of it, and this repo can close none of them with public data.
    real fleet produces. Both mechanisms are present and the data cannot weigh
    them. The form itself now shows the second at utility scale: potential is
    defined in the peak hour, and 18 utility-years report more potential than
-   the load in that hour (section 12).
+   the load in that hour (section 12). Grading respondents by their other
+   filings does not help: the copy habit is independent of the matching habit
+   on the reliability schedule (section 13).
 
 They are not independent. Question 3 undercuts the denominator that questions 1
 and 2 both operate on, so resolving the accounting bases while leaving the
@@ -1079,6 +1081,51 @@ one case whose timing does line up, Santee Cooper, is in section 1.
 
 What would separate them is what would separate everything else here: program
 season flags and event logs for even a few dozen of these utilities.
+
+## 13. Do the same utilities report loosely on the reliability schedule too?
+
+**Answer.** No. Copying potential into actual is not a habit that the same
+respondents carry onto the reliability schedule of the same form, so the
+reporting question in section 10 cannot be settled by grading respondents on
+their other filings. It has to be settled on the demand response figures
+themselves.
+
+MEASURED. EIA-861 demand response and reliability schedules, 2016 to 2018,
+joined on utility, state and year. The reliability rows come from the author's
+[blinkrate](https://github.com/ASM-21/blinkrate) repository, read with its own
+harmonised reader so the two cannot disagree about which column is which.
+
+The reliability schedule has its own version of a filled-in field. SAIDI is
+filed with and without major event days, and an identical pair is EIA's way of
+reporting that nothing was removed. blinkrate finds that pair far more often
+among small utilities and self-defined standards than genuine quiet years
+would produce. If loose reporting were a trait of the respondent, utilities
+that copy on one schedule would file identical pairs on the other, after
+holding size and ownership fixed. The test, its strata and its falsification
+criterion were written down before the two files were joined (track 11's
+module docstring).
+
+Of 1216 utility-state-years with positive potential, 914 also filed a
+reliability report, holding 84.6% of enrolled potential. In the 913 usable rows
+from 310 utilities, an identical pair appears in 19.1% of copied reports and
+18.3% of the rest. The Mantel-Haenszel odds ratio across size quintiles and
+ownership classes is **1.03**, with a 95% interval of 0.57 to 1.74 from a
+bootstrap that resamples whole utilities. By the criterion set in advance, the
+respondent-trait reading is falsified. It does not reappear in any single year
+(0.92, 1.52 and 0.74) or within interval-meter bands.
+
+One association does show up, and it runs the other way. Utilities that file
+reliability under a self-defined standard are less likely to file any demand
+response irregularity (copy, blank actual or actual above potential): odds
+ratio 0.61, interval 0.39 to 0.91. That direction was not predicted, the
+permutation p-value beside it ignores clustering, and nothing here says why. It
+is recorded as a lead, not a finding.
+
+What this changes. Track 10 found that copying follows metering. This section
+finds that it does not follow the respondent. Together they point the same way:
+a copied actual is better read as a reduction the utility could not measure
+than as a careless filing, which is a statement about baselines and meters, not
+about who fills in the form.
 
 ## Cross-track thread
 

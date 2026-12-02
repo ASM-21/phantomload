@@ -186,6 +186,14 @@ def _eia861_short_form() -> pd.DataFrame:
     return eia861.short_form()[["year", "utility_number"]]
 
 
+def _eia861_reliability() -> pd.DataFrame:
+    from ..tracks import t11_cross_schedule as t11
+
+    cols = ["year", "key", "ownership_class", "standard", "saidi_with", "saidi_without",
+            "customers"]
+    return t11._reliability()[cols]
+
+
 SLICES: dict[str, Callable[[], pd.DataFrame]] = {
     "eia_national_total": _national_total,
     "eia_national_by_sector": _national_by_sector,
@@ -204,6 +212,7 @@ SLICES: dict[str, Callable[[], pd.DataFrame]] = {
     "eia861_dynamic_pricing_2017_2018": _eia861_dynamic_pricing,
     "eia861_customers_2016_2018": _eia861_customers,
     "eia861_short_form_2016_2018": _eia861_short_form,
+    "eia861_reliability_2016_2018": _eia861_reliability,
 }
 
 

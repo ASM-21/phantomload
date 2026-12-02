@@ -1,6 +1,6 @@
 # Data
 
-Eight sources. All are vendored in `data/` so the repo runs offline, and all
+Nine sources. All are vendored in `data/` so the repo runs offline, and all
 are re-derivable from the scripts in `tools/`. A test asserts that every CSV
 under `data/` is named in this file, so a dataset cannot arrive without
 provenance.
@@ -287,6 +287,33 @@ the peaks file. No short-form filer appears in the demand response file in any
 year.
 
 Regenerate with `python tools/build_eia861_context.py <path-to-EIA_861_Dataset>`.
+
+## 9. EIA-861 reliability, 2016 to 2018
+
+`data/eia861_reliability_2016_2018.csv`, 3,214 rows, one per utility per state
+per year: the reliability standard filed under (IEEE 1366 or the utility's
+own), SAIDI and SAIFI with and without major event days, customers, and an
+ownership class. From `Reliability_<year>.xlsx`, sheet `Reliability_States`,
+the same release and the same respondents as section 6. US Government work.
+
+Reached through the author's blinkrate repository
+(https://github.com/ASM-21/blinkrate), which vendors the files unmodified in
+`data/raw/` and studies this schedule. The builder calls blinkrate's own reader,
+`blinkrate.shared.ingest.load_panel`, rather than re-implementing a layout whose
+IEEE and self-defined blocks share identical column names.
+`data/eia861_reliability_2016_2018.json` records the blinkrate commit, the
+sha256 of each source workbook and of the CSV, and a test checks the CSV
+against it.
+
+What it is for. Track 11 asks whether the utilities that copy potential into
+actual on the demand response schedule also file an identical with and without
+major event day pair on this one, which is the reliability schedule's version
+of a filled-in field.
+
+Handling: blank stays blank; values are written as blinkrate reads them; the
+few utility-state-years filed twice keep the larger filing, as blinkrate does.
+
+Regenerate with `python tools/build_eia861_reliability.py <path-to-blinkrate>`.
 
 ## What is not here, and why
 
