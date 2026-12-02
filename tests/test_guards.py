@@ -444,8 +444,9 @@ def test_independence_and_identity_are_declared():
     and must not drift out during an edit."""
     readme = (ROOT / "README.md").read_text()
     assert "## Independence" in readme
+    assert _flexible("independent personal work, done on my own time").search(readme)
     assert _flexible(
-        "not affiliated with, funded by, reviewed by or endorsed by any employer"
+        "not connected to my employer and uses no employer data, information or resources"
     ).search(readme)
     assert _flexible("No non-public, confidential or employer data").search(readme)
     assert "0009-0004-8758-2687" in readme
@@ -454,6 +455,29 @@ def test_independence_and_identity_are_declared():
     assert "Apache-2.0" in cff
     assert "Apache" in (ROOT / "LICENSE").read_text()
     assert "Copyright 2026 Andrew Morrissey" in (ROOT / "LICENSE").read_text()
+
+
+# The author's employer is never written in this repository's prose, not even
+# here. It is recognised by the SHA-256 of its upper-cased short name, so the
+# guard works without naming anyone. The vendored EIA tables are public data and
+# list every utility, so data/ is not scanned.
+_EMPLOYER_SHA256 = "cd23052ed4265b148e1d8c14f842d150d348fcd3a52ee838872651cc8ad8520c"
+
+
+def test_employer_is_not_named_in_prose_or_code():
+    """The independence statement says the work is not connected to the
+    author's employer, so no prose, code or test names that employer."""
+    import hashlib
+    paths = sorted(ROOT.glob("*.md")) + sorted(ROOT.glob("*.cff"))
+    for d in ("phantomload", "tools", "tests"):
+        paths += sorted((ROOT / d).rglob("*.py"))
+    hits = []
+    for path in paths:
+        words = set(re.findall(r"\b[A-Za-z]{2,6}\b", path.read_text(errors="ignore")))
+        if any(hashlib.sha256(w.upper().encode()).hexdigest() == _EMPLOYER_SHA256
+               for w in words):
+            hits.append(path.name)
+    assert not hits, f"employer named in: {hits}"
 
 
 def test_no_employer_or_private_data_in_the_tree():
