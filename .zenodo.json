@@ -1,0 +1,28 @@
+{
+  "title": "PhantomLoad: measuring the gap between enrolled and delivered demand response capacity",
+  "upload_type": "software",
+  "description": "US utilities realise about 39 percent of the demand response peak reduction they report as available, a gap that has held for twelve years. The form measures the delivered figure in one hour, the company's annual system peak hour, so the ratio is the share of enrolled capacity running in that hour, not the share used during the year. Using EIA-861 utility-level files for 2016 to 2018, which reconcile to the national series to the megawatt, this work decomposes that gap into three components that behave differently. Capacity reported at exactly zero reads as non-dispatch rather than failed dispatch, but only 15 percent of it belongs to utilities with a measured delivery in another year, so whether it was available is mostly undetermined. Its apparent concentration outside organised markets, and that of capacity with no reported outcome, rests mostly on four Florida utilities, and capacity with no reported outcome is mostly the same utilities' zeros entered another way. Whether partial delivery, about half the gap, responds to system conditions is unsettled: a regional component appears in some specifications, while within utilities the reported figure does not respond to the size or timing of the peak. Checked against each utility's own peak on the same form, some reports cannot be the defined quantity. Nearly a third of positive reports set actual exactly equal to potential, a convention that produced an apparent size gradient this work first reported and then withdrew. Priced against PJM's published cost of new entry, demand response is cheaper in six of eight defensible pairings of accounting bases. The public record does not support reading the gap as waste, nor does it establish the opposite, and the work states what data would settle it.",
+  "creators": [
+    {
+      "name": "Morrissey, Andrew",
+      "orcid": "0009-0004-8758-2687"
+    }
+  ],
+  "license": "apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "demand response",
+    "grid reliability",
+    "utility economics",
+    "capacity market",
+    "EIA-861"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ASM-21/phantomload",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "This is independent personal work, done on my own time. It is not connected to my employer and uses no employer data, information or resources."
+}
