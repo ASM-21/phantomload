@@ -201,6 +201,21 @@ def test_t4_local_time_conversion_actually_applied():
     assert 10 <= by_hour.idxmax() <= 15
 
 
+def test_t4_load_region_uses_no_deprecated_pandas_api():
+    """pandas 3 deprecates Series.dt.weekday (Pandas4Warning) and pandas 4
+    removes it, which would break every track 4 figure. load_region is cached,
+    so call the undecorated function to see the warnings of a fresh load."""
+    import warnings
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", DeprecationWarning)
+        warnings.simplefilter("error", FutureWarning)
+        df = t4.load_region.__wrapped__("PJM")
+    local = df.utc.dt.tz_convert(t4.REGIONS["PJM"])
+    assert (df.weekday == local.dt.day_of_week).all()
+    assert df.weekday.between(0, 6).all()
+
+
 # --- track 5 ----------------------------------------------------------------
 def test_t5_attribution_components_sum_to_joint():
     rec = t5.attribute(0.045, 0.17)
@@ -457,7 +472,7 @@ def test_t2_both_sides_have_comparable_basis_spreads():
     assert 0.8 < ratio < 1.25
 
 
-def test_t2_ppl_zone_present_and_distinct():
+def test_t2_pl_zone_present_and_distinct():
     pjm = t2.pjm_comparison()
     pl = pjm[(pjm.location == "PL") & (pjm.delivery_year == "2027/2028")].iloc[0]
     rto = pjm[(pjm.location == "RTO") & (pjm.delivery_year == "2027/2028")].iloc[0]

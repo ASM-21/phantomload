@@ -421,7 +421,7 @@ METHOD.md        the rules, what they cost to learn, and what enforces them
 MODELED.md       simulated analyses, kept out of the citable findings by rule
 CLAIMS.md        every quoted figure with its provenance record, generated
 PRIOR_WORK.md    what was already published, and what is still unsearched
-tests/           251 tests
+tests/           252 tests
 ```
 
 ## Install and run
@@ -429,8 +429,8 @@ tests/           251 tests
 ```bash
 pip install -e ".[dev]"
 python run_all.py            # all tracks, tables, figures
-pytest -q                    # 251 tests
-python tools/check_claims.py # 215 claims recomputed against the docs
+pytest -q                    # 252 tests
+python tools/check_claims.py # 221 claims recomputed against the docs
 python tools/check_source.py # diff the vendored panel against live EIA (skips offline)
 ```
 
