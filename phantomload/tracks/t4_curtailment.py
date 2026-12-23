@@ -61,7 +61,7 @@ def load_region(region: str) -> pd.DataFrame:
     local = df["utc"].dt.tz_convert(REGIONS[region])
     df["local_hour"] = local.dt.hour
     df["month"] = local.dt.month
-    df["weekday"] = local.dt.weekday
+    df["weekday"] = local.dt.day_of_week
     df["region"] = region
     return df[
         [
